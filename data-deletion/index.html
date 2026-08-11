@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account &amp; Data Deletion — CognifyLabs Apps</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+       background:#0d0f14;color:#e6e8ee;line-height:1.7}
+  .c{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:27px;margin-bottom:6px}
+  .sub{font-size:13px;color:#6d7688;margin-bottom:36px}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#4ea3ff;
+     margin:32px 0 10px}
+  p,li{font-size:15px;color:#b6bdcb;margin-bottom:10px}
+  ul,ol{padding-left:20px;margin-bottom:10px}
+  a{color:#4ea3ff;text-decoration:none}a:hover{text-decoration:underline}
+  .sec{border-top:1px solid #1c2029;padding-top:24px;margin-top:8px}
+  label{display:block;font-size:13px;color:#8d95a6;margin:14px 0 6px}
+  select,input,textarea{width:100%;padding:11px 13px;border-radius:9px;
+       border:1px solid #262b36;background:#141822;color:#e6e8ee;font-size:15px;
+       font-family:inherit}
+  textarea{min-height:84px;resize:vertical}
+  button{margin-top:18px;width:100%;padding:13px;border:0;border-radius:9px;
+       background:#2b7fff;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  button:hover{background:#1c6ae6}
+  .box{background:#12161f;border:1px solid #1c2029;border-radius:12px;padding:20px 22px;margin-top:12px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #1c2029;color:#b6bdcb}
+  th{color:#8d95a6;font-weight:600}
+  footer{margin-top:48px;font-size:13px;color:#5a6273;border-top:1px solid #1c2029;padding-top:20px}
+  @media (prefers-color-scheme: light){
+    body{background:#f6f7fa;color:#161a22}
+    p,li,td{color:#414a5c}
+    .sec,footer,th,td{border-color:#e0e4ec}
+    select,input,textarea{background:#fff;border-color:#d7dce6;color:#161a22}
+    .box{background:#fff;border-color:#e0e4ec}
+    .sub,label,th{color:#6d7688}
+  }
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>Account &amp; Data Deletion</h1>
+  <div class="sub">AceCourt &middot; Predixa AI &middot; FourthDown &nbsp;|&nbsp; Last updated: August 11, 2026</div>
+
+  <p>You can ask us to delete your app account and all data associated with it at any time. Use the form below, or email us directly at <a href="mailto:ai.cognifylabs@gmail.com">ai.cognifylabs@gmail.com</a>.</p>
+
+  <div class="sec">
+    <h2>Request deletion</h2>
+    <form id="f">
+      <label for="app">App</label>
+      <select id="app">
+        <option value="AceCourt">AceCourt</option>
+        <option value="Predixa AI">Predixa AI</option>
+        <option value="FourthDown">FourthDown</option>
+      </select>
+
+      <label for="mail">The Google Account email you signed in with</label>
+      <input id="mail" type="email" placeholder="you@example.com" autocomplete="email">
+
+      <label for="dev">Device ID (optional — Settings &rarr; About, if you never signed in)</label>
+      <input id="dev" type="text" placeholder="e.g. 9f2c...">
+
+      <label for="msg">Anything else we should know (optional)</label>
+      <textarea id="msg" placeholder="Optional"></textarea>
+
+      <button type="submit">Send deletion request</button>
+    </form>
+    <p style="margin-top:14px;font-size:13px;color:#6d7688">This opens your email app with the request filled in. If nothing happens, email <a href="mailto:ai.cognifylabs@gmail.com">ai.cognifylabs@gmail.com</a> with the same details.</p>
+  </div>
+
+  <div class="sec">
+    <h2>What gets deleted</h2>
+    <table>
+      <tr><th>Data</th><th>What happens</th></tr>
+      <tr><td>Your app account record (device identifier, email address, nickname, language, country)</td><td>Deleted</td></tr>
+      <tr><td>Prediction credits, unlocked content, notification preferences and token</td><td>Deleted</td></tr>
+      <tr><td>Firebase Authentication record (user ID, name, profile picture)</td><td>Deleted</td></tr>
+      <tr><td>Purchase records (Google Play purchase token and product ID)</td><td>Kept only as long as required to honour an active subscription, process refunds, and meet accounting and legal obligations &mdash; then deleted</td></tr>
+      <tr><td>Aggregated, non-identifying usage statistics</td><td>Kept (cannot be traced back to you)</td></tr>
+    </table>
+    <p>We complete deletion requests within <strong>30 days</strong>. Deleting your account does <strong>not</strong> cancel a paid subscription &mdash; cancel that in the Google Play Store (Payments &amp; subscriptions &rarr; Subscriptions), otherwise billing continues.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Other ways to stop data collection</h2>
+    <ul>
+      <li>Turn off notifications in the app or in your device settings.</li>
+      <li>Reset your Advertising ID or opt out of ad personalization: device Settings &rarr; Google &rarr; Ads (AceCourt and Predixa AI only; FourthDown shows no ads).</li>
+      <li>Uninstall the app.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>Privacy policies</h2>
+    <ul>
+      <li><a href="/acecourt-privacy/">AceCourt</a></li>
+      <li><a href="/predixa-privacy/">Predixa AI</a></li>
+      <li><a href="/fourthdown-privacy/">FourthDown</a></li>
+    </ul>
+  </div>
+
+  <footer>&copy; 2026 CognifyLabs &middot; <a href="mailto:ai.cognifylabs@gmail.com">ai.cognifylabs@gmail.com</a></footer>
+</div>
+
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var app = document.getElementById('app').value;
+  var mail = document.getElementById('mail').value.trim();
+  var dev = document.getElementById('dev').value.trim();
+  var msg = document.getElementById('msg').value.trim();
+  if (!mail && !dev) {
+    alert('Please enter either the email address you signed in with, or your Device ID.');
+    return;
+  }
+  var body = 'I request deletion of my app account and all associated data.\n\n'
+           + 'App: ' + app + '\n'
+           + 'Google Account email: ' + (mail || '(not provided)') + '\n'
+           + 'Device ID: ' + (dev || '(not provided)') + '\n'
+           + 'Notes: ' + (msg || '-') + '\n';
+  window.location.href = 'mailto:ai.cognifylabs@gmail.com'
+    + '?subject=' + encodeURIComponent('Data deletion request — ' + app)
+    + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
