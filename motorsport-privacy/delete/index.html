@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your data | PoleCast</title>
+<meta name="description" content="Delete the data PoleCast stores about your device.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#121316;color:#d5d0c5;font-size:17px;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+.brand{font-size:20px;font-weight:700;color:#efe6d2;margin-bottom:28px}
+h1{font-size:32px;line-height:1.2;color:#fff;margin-bottom:8px}
+.date{color:#a19c92;margin-bottom:32px}
+h2{font-size:21px;line-height:1.3;color:#fff;margin:40px 0 12px}
+p,li{margin-bottom:12px}ul,ol{padding-left:22px}strong{color:#efe6d2}
+a{color:#f0c36a}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0c36a;outline-offset:2px}
+dl{margin:8px 0}dt{color:#efe6d2;font-weight:700;margin-top:18px}dd{margin-bottom:4px}
+label{display:block;color:#efe6d2;margin:20px 0 6px}
+input,textarea{width:100%;padding:13px 14px;border-radius:6px;border:1px solid #6c6a66;background:#1b1d21;color:#fff;font:inherit}
+textarea{min-height:96px;resize:vertical}
+button{margin-top:22px;width:100%;min-height:54px;border:0;border-radius:6px;background:#efe6d2;color:#141414;font:inherit;font-weight:700;cursor:pointer}
+#not{margin-top:14px;color:#f0c36a;min-height:28px}
+footer{margin-top:56px;color:#a19c92}footer a{margin-right:20px;display:inline-block;padding:6px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">PoleCast</div>
+<h1>Delete your data</h1>
+<p class="date">Last updated: December 26, 2026</p>
+
+<p>PoleCast has no account, so your data is tied to your device. You can delete it yourself or ask us to do it.</p>
+
+<h2>In the app</h2>
+<ol>
+<li>Open the menu and tap <strong>Contact us</strong>.</li>
+<li>Tap <strong>Delete my data</strong>, then <strong>Delete now</strong>.</li>
+</ol>
+<p>It is deleted from our server right away. If you keep using the app, it registers your device again. To stop that, uninstall the app after deleting.</p>
+
+<h2>By email</h2>
+<p>Use this if you prefer that we do it, or if you have already uninstalled the app. Give us at least one of these so we can find your data. We finish within 30 days.</p>
+<form id="f" novalidate>
+<label for="dev">Device ID (in the app, under Contact us)</label>
+<input id="dev" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="ord">Order number, if you subscribed</label>
+<input id="ord" type="text" autocomplete="off" spellcheck="false">
+<label for="mail">Email address, if you wrote to us from the app</label>
+<input id="mail" type="email" autocomplete="email">
+<button type="submit">Write the email</button>
+<p id="not" role="status"></p>
+</form>
+<p>The button opens your email app with the request filled in. If nothing opens, write to <a href="mailto:ai.cognifylabs@gmail.com">ai.cognifylabs@gmail.com</a> with the same details.</p>
+<p>Uninstalled and have none of these? On Android, reinstalling brings back the same Device ID, and you can delete from the app.</p>
+
+<h2>What is deleted</h2>
+<ul>
+<li>Your device record: Device ID, phone model, platform, app version, language, time zone, country, VIP status, VIP screen visits and integrity check result</li>
+<li>Your notification token and setting, and the record of notifications sent to you</li>
+<li>Your support messages and email address on our server</li>
+</ul>
+
+<h2>What we keep</h2>
+<ul>
+<li><strong>Purchase records and purchase check logs</strong>, including the Device ID they were made on. We need them for active subscriptions, refunds and accounting.</li>
+<li><strong>A scrambled, one-way version of your Device ID</strong>, with the deletion date, how many times data was deleted and whether VIP was active. It stops one-time offers from being claimed again and again.</li>
+<li><strong>Copies of support messages in our private team channel.</strong> Ask us by email and we will remove those too.</li>
+</ul>
+
+<h2>Subscriptions</h2>
+<p>Deleting your data does <strong>not</strong> cancel a subscription. Cancel it in <a href="https://play.google.com/store/account/subscriptions">Google Play</a> or in your <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a>.</p>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var al = function (k) { return document.getElementById(k).value.trim(); };
+  var d = al('dev'), o = al('ord'), m = al('mail'), n = document.getElementById('not');
+  if (!d && !o && !m) {
+    n.textContent = 'Fill in at least one field so we can find your data.';
+    document.getElementById('dev').focus();
+    return;
+  }
+  n.textContent = '';
+  var g = 'Please delete the data PoleCast stores about my device.\n\n'
+    + 'Device ID: ' + (d || 'not known') + '\n'
+    + 'Order number: ' + (o || 'none') + '\n'
+    + 'Email used in the app: ' + (m || 'none') + '\n';
+  location.href = 'mailto:ai.cognifylabs@gmail.com?subject=' + encodeURIComponent('PoleCast data deletion request') + '&body=' + encodeURIComponent(g);
+});
+</script>
+
+<footer>
+<p><a href="/motorsport-privacy/">Privacy policy</a><a href="/motorsport-privacy/delete/">Delete your data</a><a href="/motorsport-privacy/support/">Support</a></p>
+<p>&copy; 2026 CognifyLabs</p>
+</footer>
+</main>
+</body>
+</html>
